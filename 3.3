@@ -1,0 +1,50 @@
+// Base Class
+class Person {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+
+  displayInfo() {
+    console.log(`Name: ${this.name}, Age: ${this.age}`);
+  }
+}
+
+// Subclass: Student
+class Student extends Person {
+  constructor(name, age, course) {
+    super(name, age); // call parent constructor
+    this.course = course;
+  }
+
+  // Method overriding
+  displayInfo() {
+    console.log(
+      `Student Name: ${this.name}, Age: ${this.age}, Course: ${this.course}`
+    );
+  }
+}
+
+// Subclass: Teacher
+class Teacher extends Person {
+  constructor(name, age, subject) {
+    super(name, age); // call parent constructor
+    this.subject = subject;
+  }
+
+  // Method overriding
+  displayInfo() {
+    console.log(
+      `Teacher Name: ${this.name}, Age: ${this.age}, Subject: ${this.subject}`
+    );
+  }
+}
+
+// Creating instances
+const student1 = new Student("Alice Johnson", 20, "Computer Science");
+const teacher1 = new Teacher("Mr. Smith", 45, "Mathematics");
+
+// Demonstration
+console.log("=== Person Class Hierarchy Demo ===");
+student1.displayInfo();
+teacher1.displayInfo();
